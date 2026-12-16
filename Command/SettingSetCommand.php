@@ -25,7 +25,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  *
  * The value is read as JSON (`true`, `14`, `["a","b"]`), and as a plain text when it is not JSON.
  */
-#[AsCommand(name: 'setting:set', description: 'Sets a setting\'s value at a level, or removes it')]
+#[AsCommand(name: 'setting:set', description: "Sets a setting's value at a level, or removes it")]
 final class SettingSetCommand extends Command
 {
     public function __construct(
@@ -38,7 +38,7 @@ final class SettingSetCommand extends Command
     protected function configure(): void
     {
         $this
-            ->addArgument('key', InputArgument::REQUIRED, 'The setting\'s key')
+            ->addArgument('key', InputArgument::REQUIRED, "The setting's key")
             ->addArgument('value', InputArgument::OPTIONAL, 'The value, as JSON or as a plain text')
             ->addOption('level', null, InputOption::VALUE_REQUIRED, 'The level', Scope::GLOBAL)
             ->addOption('subject', null, InputOption::VALUE_REQUIRED, 'The subject at that level — an id', '')
